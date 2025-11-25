@@ -19,9 +19,9 @@ TODO: Add simple diagram that explains the architecture.
 | US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.  | TODO                    |
 | US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | TODO                    |
 | US5   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
-| US6   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
-| US7   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
-| US8   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
+| US6   | As a user                    | I want to access the campus map even without an internet connection                                                               | Navigate the campus when offline                                             |- Recent maps and rooms saves automatically.<br> - If the user has poor network, he can use them.                    |
+| US7   | As a user                    | I want to switch the app to dark mode                                                               | Reduce eye strain and improve readability in low-lighte nvironments                                             |- User can turn dark mode on/off in settings. <br> - App changes theme immediately.                    |
+| US8   | As a user                    | I want to browse a directory of campus services | Quickly find contact information and navigate to service locations                                             | - The app shows list of services. Each service shows the location, contact information. <br> - User can navigate to the service location or contact them via given contact info.                    |
 
 ### Development Status
 
