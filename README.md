@@ -60,8 +60,11 @@ turns and long routes.
 #### What hardware is being targeted?
 
 Platform: Android
+
 Operating system: Android 8.0(Oreo)
+
 Screen Size: 5.0 to 7.0
+
 Network: Wifi/Cellular. It store the recent data to access in poor network
 conditions
 
