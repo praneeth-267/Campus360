@@ -57,7 +57,7 @@ turns and long routes.
 
 ![App Workflow](images/Context_Image.png)
 
-#### What hardware is being targeted?
+### What hardware is being targeted?
 
 Platform: Android
 
@@ -68,14 +68,14 @@ Screen Size: 5.0 to 7.0
 Network: Wifi/Cellular. It store the recent data to access in poor network
 conditions
 
-#### What kind of data is collected by your app?
+### What kind of data is collected by your app?
 We are not collecting any data from the user. The only runtime data is
 used is GPS(for finding the route)
-#### What is the source of that data?
+### What is the source of that data?
 User Input: Searches for the room
 
 Local Database: building name, floor, Coordinates, etc,..
-#### What will be the lifecycle of the data?
+### What will be the lifecycle of the data?
 Data stored locally on the phone
 
 ### Development Status
