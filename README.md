@@ -1,5 +1,7 @@
 # Campus360
 
+[![Android CI](https://github.com/bth-dipt-pa1469/h25-team15-campus360/actions/workflows/android.yml/badge.svg)](https://github.com/bth-dipt-pa1469/h25-team15-campus360/actions/workflows/android.yml)
+
 ## Introduction
 
 Campus360 is a Android Application designed to help international students, new university attendees,
