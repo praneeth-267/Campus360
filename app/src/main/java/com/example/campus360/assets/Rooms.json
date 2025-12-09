@@ -1,0 +1,631 @@
+{
+  "rooms": [
+    {
+      "id": "G210",
+      "name": "G210",
+      "building": "G",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G211",
+      "name": "G211",
+      "building": "G",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G212A",
+      "name": "G212A",
+      "building": "G",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G212C",
+      "name": "G212C",
+      "building": "G",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G213C",
+      "name": "G213C",
+      "building": "G",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G214C",
+      "name": "G214C",
+      "building": "G",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G2MKLAB",
+      "name": "Maskinlabb",
+      "building": "G",
+      "floor": 2,
+      "type": "lab",
+      "description": ""
+    },
+    {
+      "id": "G241",
+      "name": "G241",
+      "building": "G",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G310A",
+      "name": "G310A",
+      "building": "G",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G310B",
+      "name": "G310B",
+      "building": "G",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G311",
+      "name": "G311",
+      "building": "G",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G312",
+      "name": "G312",
+      "building": "G",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G313",
+      "name": "G313",
+      "building": "G",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G340",
+      "name": "G340",
+      "building": "G",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G404",
+      "name": "G404",
+      "building": "G",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G410",
+      "name": "G410",
+      "building": "G",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G411",
+      "name": "G411",
+      "building": "G",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G412",
+      "name": "G412",
+      "building": "G",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G414",
+      "name": "G414",
+      "building": "G",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G415",
+      "name": "G415",
+      "building": "G",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G510A",
+      "name": "G510A",
+      "building": "G",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G510B",
+      "name": "G510B",
+      "building": "G",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G511A",
+      "name": "G511A",
+      "building": "G",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G512",
+      "name": "G512",
+      "building": "G",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G513",
+      "name": "G513",
+      "building": "G",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G514",
+      "name": "G514",
+      "building": "G",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "G541",
+      "name": "G541",
+      "building": "G",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+
+    {
+      "id": "H320",
+      "name": "H320",
+      "building": "H",
+      "floor": 3,
+      "type": "lab",
+      "description": ""
+    },
+    {
+      "id": "H321",
+      "name": "H321",
+      "building": "H",
+      "floor": 3,
+      "type": "lab",
+      "description": ""
+    },
+    {
+      "id": "H322",
+      "name": "H322",
+      "building": "H",
+      "floor": 3,
+      "type": "lab",
+      "description": ""
+    },
+    {
+      "id": "H326",
+      "name": "H326",
+      "building": "H",
+      "floor": 3,
+      "type": "group-room",
+      "description": ""
+    },
+    {
+      "id": "H327",
+      "name": "H327",
+      "building": "H",
+      "floor": 3,
+      "type": "group-room",
+      "description": ""
+    },
+    {
+      "id": "H328",
+      "name": "H328",
+      "building": "H",
+      "floor": 3,
+      "type": "group-room",
+      "description": ""
+    },
+    {
+      "id": "H329",
+      "name": "H329",
+      "building": "H",
+      "floor": 3,
+      "type": "group-room",
+      "description": ""
+    },
+    {
+      "id": "H330",
+      "name": "H330",
+      "building": "H",
+      "floor": 3,
+      "type": "group-room",
+      "description": ""
+    },
+    {
+      "id": "H313",
+      "name": "Lovsalen",
+      "building": "H",
+      "floor": 3,
+      "type": "conference-hall",
+      "description": ""
+    },
+    {
+      "id": "H3BBTK",
+      "name": "Library Upper Floor",
+      "building": "H",
+      "floor": 3,
+      "type": "library",
+      "description": ""
+    },
+    {
+      "id": "H3SU",
+      "name": "Student Union Office",
+      "building": "H",
+      "floor": 3,
+      "type": "student-union",
+      "description": ""
+    },
+    {
+      "id": "H2BBTK",
+      "name": "Library Main Floor",
+      "building": "H",
+      "floor": 2,
+      "type": "library",
+      "description": ""
+    },
+
+    {
+      "id": "J1BC",
+      "name": "Bistro J Restaurant",
+      "building": "J",
+      "floor": 1,
+      "type": "cafeteria",
+      "description": ""
+    },
+    {
+      "id": "J1504",
+      "name": "Multisalen J1504",
+      "building": "J",
+      "floor": 1,
+      "type": "conference-hall",
+      "description": ""
+    },
+    {
+      "id": "J1620",
+      "name": "J1620",
+      "building": "J",
+      "floor": 1,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "J1630",
+      "name": "J1630",
+      "building": "J",
+      "floor": 1,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "J1640",
+      "name": "J1640",
+      "building": "J",
+      "floor": 1,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "J1650",
+      "name": "J1650",
+      "building": "J",
+      "floor": 1,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "J2ITTH",
+      "name": "IT Helpdesk",
+      "building": "J",
+      "floor": 2,
+      "type": "office",
+      "description": ""
+    },
+    {
+      "id": "J2AO",
+      "name": "Admissions Office",
+      "building": "J",
+      "floor": 2,
+      "type": "office",
+      "description": ""
+    },
+    {
+      "id": "J2EO",
+      "name": "Ericsson Collaboration Office",
+      "building": "J",
+      "floor": 2,
+      "type": "office",
+      "description": ""
+    },
+
+    {
+      "id": "C235",
+      "name": "C235",
+      "building": "C",
+      "floor": 2,
+      "type": "group-room",
+      "description": ""
+    },
+    {
+      "id": "C236",
+      "name": "C236",
+      "building": "C",
+      "floor": 2,
+      "type": "group-room",
+      "description": ""
+    },
+    {
+      "id": "C237",
+      "name": "C237",
+      "building": "C",
+      "floor": 2,
+      "type": "group-room",
+      "description": ""
+    },
+    {
+      "id": "C243",
+      "name": "C243",
+      "building": "C",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C244",
+      "name": "C244",
+      "building": "C",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C245",
+      "name": "C245",
+      "building": "C",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C216",
+      "name": "C216",
+      "building": "C",
+      "floor": 2,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C313A",
+      "name": "C313A",
+      "building": "C",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C341",
+      "name": "C341",
+      "building": "C",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C342",
+      "name": "C342",
+      "building": "C",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C343",
+      "name": "C343",
+      "building": "C",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C334",
+      "name": "C334",
+      "building": "C",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C335",
+      "name": "C335",
+      "building": "C",
+      "floor": 3,
+      "type": "conference-hall",
+      "description": ""
+    },
+    {
+      "id": "C336",
+      "name": "C336",
+      "building": "C",
+      "floor": 3,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C413A",
+      "name": "C413A",
+      "building": "C",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C433",
+      "name": "C433",
+      "building": "C",
+      "floor": 4,
+      "type": "conference-hall",
+      "description": ""
+    },
+    {
+      "id": "C434",
+      "name": "C434",
+      "building": "C",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C435",
+      "name": "C435",
+      "building": "C",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C442",
+      "name": "C442",
+      "building": "C",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C444",
+      "name": "C444",
+      "building": "C",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C446",
+      "name": "C446",
+      "building": "C",
+      "floor": 4,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C513A",
+      "name": "C513A",
+      "building": "C",
+      "floor": 5,
+      "type": "conference-hall",
+      "description": ""
+    },
+    {
+      "id": "C533",
+      "name": "C533",
+      "building": "C",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C534",
+      "name": "C534",
+      "building": "C",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C535",
+      "name": "C535",
+      "building": "C",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C536",
+      "name": "C536",
+      "building": "C",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C537",
+      "name": "C537",
+      "building": "C",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C538",
+      "name": "C538",
+      "building": "C",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C539",
+      "name": "C539",
+      "building": "C",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    },
+    {
+      "id": "C540",
+      "name": "C540",
+      "building": "C",
+      "floor": 5,
+      "type": "classroom",
+      "description": ""
+    }
+  ]
+}

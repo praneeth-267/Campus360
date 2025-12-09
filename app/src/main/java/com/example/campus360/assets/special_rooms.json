@@ -1,0 +1,188 @@
+{
+  "rooms": [
+    {
+      "id": "A101",
+      "name": "Reception",
+      "building": "A",
+      "floor": 0,
+      "type": "service",
+      "description": "Reception in Building A helping with parking permits, BTH card and general information."
+    },
+    {
+      "id": "C247",
+      "name": "Serenity Room C247",
+      "building": "C",
+      "floor": 2,
+      "type": "wellness",
+      "description": "Quiet room intended for reflection and relaxation."
+    },
+    {
+      "id": "D101",
+      "name": "Research and Education Clinic",
+      "building": "D",
+      "floor": 0,
+      "type": "academic",
+      "description": "Clinic area used for educational and research activities."
+    },
+    {
+      "id": "G010",
+      "name": "Makerspace",
+      "building": "G",
+      "floor": 0,
+      "type": "innovation",
+      "description": "Space with tools and equipment for student innovation projects."
+    },
+    {
+      "id": "G020",
+      "name": "Innovation Labs",
+      "building": "G",
+      "floor": 0,
+      "type": "innovation",
+      "description": "Laboratories for prototyping and experimentation."
+    },
+    {
+      "id": "H110",
+      "name": "Academic Skills Centre",
+      "building": "H",
+      "floor": 1,
+      "type": "support",
+      "description": "Centre providing support with writing, study skills and academic tasks."
+    },
+    {
+      "id": "H111",
+      "name": "Study Guidance",
+      "building": "H",
+      "floor": 1,
+      "type": "support",
+      "description": "Office providing guidance and support for study planning."
+    },
+    {
+      "id": "H112",
+      "name": "Conversational Support",
+      "building": "H",
+      "floor": 1,
+      "type": "support",
+      "description": "Support for students practicing Swedish or English conversation."
+    },
+    {
+      "id": "H113",
+      "name": "International Office",
+      "building": "H",
+      "floor": 1,
+      "type": "support",
+      "description": "Office assisting with international mobility, exchange programs and student support."
+    },
+    {
+      "id": "H230",
+      "name": "Oasen Student Kitchen",
+      "building": "H",
+      "floor": 2,
+      "type": "kitchen",
+      "description": "Student kitchen equipped with microwaves and refrigerators."
+    },
+    {
+      "id": "H231",
+      "name": "Group Study Area (H)",
+      "building": "H",
+      "floor": 2,
+      "type": "study-room",
+      "description": "Area containing several group study rooms near the Oasen kitchen."
+    },
+    {
+      "id": "H232",
+      "name": "Student Union Kiosk",
+      "building": "H",
+      "floor": 2,
+      "type": "shop",
+      "description": "Kiosk operated by the student union selling snacks and drinks."
+    },
+    {
+      "id": "H233",
+      "name": "Storage Lockers",
+      "building": "H",
+      "floor": 2,
+      "type": "storage",
+      "description": "Lockers available for students to store personal belongings."
+    },
+    {
+      "id": "J120",
+      "name": "Student Kitchen (J)",
+      "building": "J",
+      "floor": 1,
+      "type": "kitchen",
+      "description": "Student kitchen near Bistro J."
+    },
+    {
+      "id": "J310",
+      "name": "Department of Computer Science",
+      "building": "J",
+      "floor": 3,
+      "type": "department",
+      "description": "Department offices and teaching areas for Computer Science."
+    },
+    {
+      "id": "J311",
+      "name": "Department of Industrial Economics",
+      "building": "J",
+      "floor": 3,
+      "type": "department",
+      "description": "Department focused on Industrial Economics and business-related studies."
+    },
+    {
+      "id": "J312",
+      "name": "Department of Mathematics and Natural Sciences",
+      "building": "J",
+      "floor": 3,
+      "type": "department",
+      "description": "Department for mathematics, physics, and natural sciences."
+    },
+    {
+      "id": "J313",
+      "name": "Department of Mechanical Engineering",
+      "building": "J",
+      "floor": 3,
+      "type": "department",
+      "description": "Mechanical Engineering department including labs and offices."
+    },
+    {
+      "id": "J314",
+      "name": "Department of Software Engineering",
+      "building": "J",
+      "floor": 3,
+      "type": "department",
+      "description": "Department specialising in software development and engineering."
+    },
+    {
+      "id": "J410",
+      "name": "Collaboration and Innovation Unit",
+      "building": "J",
+      "floor": 4,
+      "type": "admin",
+      "description": "Unit dedicated to external collaborations and innovation projects."
+    },
+    {
+      "id": "J411",
+      "name": "Higher Education Development Unit",
+      "building": "J",
+      "floor": 4,
+      "type": "admin",
+      "description": "Unit working on teaching development and educational quality."
+    },
+    {
+      "id": "J412",
+      "name": "University Executive Unit",
+      "building": "J",
+      "floor": 4,
+      "type": "admin",
+      "description": "Administrative offices for university executive operations."
+    },
+    {
+      "id": "J413",
+      "name": "Vice-Chancellor’s Office",
+      "building": "J",
+      "floor": 4,
+      "type": "admin",
+      "description": "Office of the Vice-Chancellor."
+    }
+  ]
+}
