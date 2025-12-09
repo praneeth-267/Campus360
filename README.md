@@ -145,7 +145,25 @@ app/build/outputs/apk/debug/campus360.apk
 
 ### Run
 
-TODO: Explain how to run the app on device or emulator.
+The campus360 app can be run on virtual device in Android studio or in physical device.
+
+Run on virtual device:
+1. Open Android studio.
+2. Open Tools -> Device manager ->  add device -> create virtual device
+4. Select any existing device.
+5. Press Run to install and then launch the app on virtual device.
+
+Run on physical device:
+1. On your phone enable:
+```bash
+Settings->Developer options->USB debugging
+```
+2. Connect the device via USB to your PC.
+3. Click Run in Android studio or install the APK manually with ADB:
+```bash
+adb install -r app/build/outputs/apk/debug/campus360.apk
+```
+
 
 ## License
 
