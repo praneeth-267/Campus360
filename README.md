@@ -108,8 +108,35 @@ Use
 
 ### Build
 
-TODO: Explain how the whole app can be build as an APK.
+To generate an APK for campus360 app:
 
+The required tools:
+
+Android Studio,
+
+Android SDK API 24 (Android 7.0) or higher
+
+#### 1. Clone repository:
+
+git clone 
+```bash
+https://github.com/bth-dipt-pa1469/h25-team15-campus360.git
+cd campus360
+```
+#### 2. To build APK:
+
+1. Using Android studio:
+```bash
+Build → Build Bundle(s) / APK(s) → Build APK(s)
+```
+2. Using gradle(debug build):
+```bash
+gradlew clean assembleDebug
+```
+APK will be available in this location
+```bash
+app/build/outputs/apk/debug/campus360.apk
+```
 ### Test
 
 ```sh
