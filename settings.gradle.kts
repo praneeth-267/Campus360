@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Campus360"
+rootProject.name = "My Application"
 include(":app")
