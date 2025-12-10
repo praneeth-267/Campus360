@@ -167,4 +167,8 @@ adb install -r app/build/outputs/apk/debug/campus360.apk
 
 ## License
 
-TODO: Add license and copyright notice. If you are not sure which license you should chose, have a look at [Choose a License](https://choosealicense.com).
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+
