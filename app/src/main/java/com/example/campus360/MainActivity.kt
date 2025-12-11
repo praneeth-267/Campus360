@@ -1,5 +1,3 @@
-mainactivit.kt
-
 package com.example.campus360
 
 import android.os.Bundle
