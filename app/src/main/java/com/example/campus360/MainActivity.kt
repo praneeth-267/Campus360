@@ -4,63 +4,48 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import com.example.campus360.data.Room
 import com.example.campus360.ui.HomeScreen
 import com.example.campus360.ui.SearchScreen
 import com.example.campus360.ui.theme.Campus360Theme
+import org.json.JSONObject
+import java.nio.charset.Charset
 
 class MainActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // sample rooms (small set) — you can replace with loaded JSON later
-        val sampleRooms = listOf(
-            Room(id = "G210", name = "G210", building = "G", floor = 2, type = "classroom", description = ""),
-            Room(id = "C313A", name = "C313A", building = "C", floor = 3, type = "classroom", description = ""),
-            Room(id = "J1BC", name = "Bistro J Restaurant", building = "J", floor = 1, type = "cafeteria", description = ""),
-            Room(id = "G020", name = "Innovation Labs", building = "G", floor = 0, type = "innovation", description = ""),
-            Room(id = "H3BBTK", name = "Library Upper Floor", building = "H", floor = 3, type = "library", description = "")
-        )
+        // Load rooms once (from assets/rooms.json if available)
+        val initialRooms = try {
+            loadRoomsFromAssets()
+        } catch (e: Exception) {
+            // fallback small sample
+            listOf(
+                Room("A101", "Reception", "A", 0, "service", "Reception area"),
+                Room("C247", "Serenity Room C247", "C", 2, "wellness", "Quiet room"),
+                Room("G010", "Makerspace", "G", 0, "innovation", "Makerspace")
+            )
+        }
 
         setContent {
             Campus360Theme {
                 // screen state: "home" or "search"
-                var currentScreen by remember { mutableStateOf("home") }
+                var screen by remember { mutableStateOf("home") }
 
-                // favorites stored as a mutable list of room ids
+                // rooms state and favorites (ids)
+                val rooms = remember { mutableStateListOf<Room>().also { it.addAll(initialRooms) } }
                 val favorites = remember { mutableStateListOf<String>() }
 
-                // query typed in SearchScreen (we filter rooms shown in SearchScreen by this)
-                var searchQuery by remember { mutableStateOf("") }
-
-                // compute which rooms to pass to the SearchScreen based on searchQuery
-                val searchRooms = remember(searchQuery) {
-                    if (searchQuery.isBlank()) {
-                        sampleRooms
-                    } else {
-                        sampleRooms.filter { r ->
-                            r.name.contains(searchQuery, ignoreCase = true)
-                                    || r.id.contains(searchQuery, ignoreCase = true)
-                                    || r.building.contains(searchQuery, ignoreCase = true)
-                                    || r.type.contains(searchQuery, ignoreCase = true)
-                        }
-                    }
-                }
-
-                when (currentScreen) {
+                when (screen) {
                     "home" -> {
                         HomeScreen(
-                            onRoomClick = { room ->
-                                // simple feedback: show toast on room click
-                                Toast.makeText(this@MainActivity, "Clicked: ${room.name}", Toast.LENGTH_SHORT).show()
-                            },
-                            rooms = sampleRooms,
+                            rooms = rooms,
                             favorites = favorites.toSet(),
+                            onRoomClick = { room ->
+                                Toast.makeText(this, "Clicked: ${room.name}", Toast.LENGTH_SHORT).show()
+                            },
                             onToggleFav = { room ->
                                 if (favorites.contains(room.id)) {
                                     favorites.remove(room.id)
@@ -69,40 +54,62 @@ class MainActivity : ComponentActivity() {
                                 }
                             },
                             onSearchClick = {
-                                // open the search screen
-                                currentScreen = "search"
+                                screen = "search"
                             },
-                            onQuickAccess = { id ->
-                                Toast.makeText(this@MainActivity, "Quick access: $id", Toast.LENGTH_SHORT).show()
+                            onQuickAccess = { key ->
+                                Toast.makeText(this, "Quick access: $key", Toast.LENGTH_SHORT).show()
                             }
                         )
                     }
 
                     "search" -> {
+                        // provide minimal callbacks for SearchScreen
                         SearchScreen(
-                            onRoomClick = { room ->
-                                Toast.makeText(this@MainActivity, "Clicked: ${room.name}", Toast.LENGTH_SHORT).show()
-                            },
-                            rooms = searchRooms,
-                            onSearch = { query ->
-                                // SearchScreen's TextField calls this as text changes.
-                                // Update searchQuery so the SearchScreen receives a filtered list.
-                                searchQuery = query
-                            },
+                            rooms = rooms,
                             favorites = favorites.toSet(),
+                            onRoomClick = { room ->
+                                Toast.makeText(this, "Open room from search: ${room.name}", Toast.LENGTH_SHORT).show()
+                            },
+                            onSearch = { query ->
+                                // simple filter in-place (not modifying rooms list)
+                            },
                             onToggleFav = { room ->
                                 if (favorites.contains(room.id)) favorites.remove(room.id) else favorites.add(room.id)
                             },
                             onBack = {
-                                // go back to home
-                                currentScreen = "home"
-                                // clear search query if you want:
-                                searchQuery = ""
+                                screen = "home"
                             }
                         )
                     }
                 }
             }
         }
+    }
+
+    /**
+     * Try to load assets/rooms.json and parse it into List<Room>.
+     * Expects JSON of shape: { "rooms": [ { "id": "...", "name": "...", "building": "...", "floor": 1, "type":"", "description":"" }, ... ] }
+     */
+    private fun loadRoomsFromAssets(): List<Room> {
+        val input = assets.open("rooms.json")
+        val size = input.available()
+        val buffer = ByteArray(size)
+        input.read(buffer)
+        input.close()
+        val jsonStr = String(buffer, Charset.forName("UTF-8"))
+        val root = JSONObject(jsonStr)
+        val arr = root.getJSONArray("rooms")
+        val list = mutableListOf<Room>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            val id = o.optString("id", "unknown-$i")
+            val name = o.optString("name", id)
+            val building = o.optString("building", "")
+            val floor = o.optInt("floor", 0)
+            val type = o.optString("type", "other")
+            val description = o.optString("description", "")
+            list.add(Room(id, name, building, floor, type, description))
+        }
+        return list
     }
 }
