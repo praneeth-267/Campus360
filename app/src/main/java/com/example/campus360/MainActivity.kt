@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
             Campus360Theme {
                 var currentTab by remember { mutableStateOf(Tab.HOME) }
                 var searchQuery by remember { mutableStateOf("") }
+                var quickAccessFilter by remember { mutableStateOf<String?>(null) }
 
                 val rooms = remember { mutableStateListOf<Room>().also { it.addAll(initialRooms) } }
                 val favorites = remember { mutableStateListOf<String>() }
@@ -50,7 +51,9 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     bottomBar = {
                         if (currentTab != Tab.DETAILS) {
-                            NavigationBar {
+                            NavigationBar(
+                                containerColor = androidx.compose.ui.graphics.Color(0xFF64B5F6)
+                            ) {
                                 NavigationBarItem(
                                     icon = { Icon(Icons.Default.Home, contentDescription = null) },
                                     label = { Text("Home") },
@@ -83,7 +86,11 @@ class MainActivity : ComponentActivity() {
                         when (currentTab) {
 
                             Tab.HOME -> HomeScreen(
-                                rooms = rooms,
+                                rooms = if (quickAccessFilter != null) {
+                                    rooms.filter { it.type.contains(quickAccessFilter!!, ignoreCase = true) }
+                                } else {
+                                    emptyList()
+                                },
                                 favorites = favorites.toSet(),
                                 onRoomClick = { room ->
                                     selectedRoom = room
@@ -96,13 +103,12 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onSearchClick = { currentTab = Tab.SEARCH },
                                 onQuickAccess = { key ->
-                                    searchQuery = when(key) {
+                                    quickAccessFilter = when(key) {
                                         "library" -> "library"
                                         "cafeteria" -> "cafeteria"
                                         "lab" -> "lab"
                                         else -> key
                                     }
-                                    currentTab = Tab.SEARCH
                                 }
                             )
 
