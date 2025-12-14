@@ -6,7 +6,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.example.campus360.data.Room
 
 @Composable
@@ -44,6 +46,17 @@ fun DetailsScreen(
             ) {
                 Text(text = "Start Navigation")
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            AsyncImage(
+                model = "file:///android_asset/campus_map.png",
+                contentDescription = "Campus map",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(0.7f),
+                contentScale = ContentScale.FillWidth
+            )
         }
     }
 }

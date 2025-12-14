@@ -7,7 +7,7 @@ import java.nio.charset.Charset
 class RoomsRepositoryImpl(private val context: Context) {
     suspend fun getAllRooms(): List<Room> {
         return try {
-            val input = context.assets.open("rooms.json")
+            val input = context.assets.open("Rooms.json")
             val size = input.available()
             val buffer = ByteArray(size)
             input.read(buffer)
