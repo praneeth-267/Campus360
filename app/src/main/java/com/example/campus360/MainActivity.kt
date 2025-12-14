@@ -12,7 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.campus360.data.Room
@@ -52,32 +52,101 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     bottomBar = {
                         if (currentTab != Tab.DETAILS && currentTab != Tab.MAP) {
-                            NavigationBar {
+                            NavigationBar(
+                                containerColor = Color(0xFF64B5F6) // light blue bar
+                            ) {
+                                val selectedIconColor = Color(0xFF2196F3) // light blue icon
+                                val unselectedColor = Color.White         // white icon & text
+
                                 NavigationBarItem(
-                                    icon = { Icon(Icons.Default.Home, null) },
-                                    label = { Text("Home") },
                                     selected = currentTab == Tab.HOME,
-                                    onClick = { currentTab = Tab.HOME }
+                                    onClick = { currentTab = Tab.HOME },
+                                    icon = {
+                                        Icon(
+                                            Icons.Default.Home,
+                                            contentDescription = "Home"
+                                        )
+                                    },
+                                    label = {
+                                        Text("Home", color = Color.White) // 🔒 text always white
+                                    },
+                                    alwaysShowLabel = true,
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = selectedIconColor,
+                                        unselectedIconColor = unselectedColor,
+                                        selectedTextColor = unselectedColor,   // keep text white
+                                        unselectedTextColor = unselectedColor, // keep text white
+                                        indicatorColor = Color.White            // white hover for ICON only
+                                    )
                                 )
+
                                 NavigationBarItem(
-                                    icon = { Icon(Icons.Default.Search, null) },
-                                    label = { Text("Search") },
                                     selected = currentTab == Tab.SEARCH,
-                                    onClick = { currentTab = Tab.SEARCH }
+                                    onClick = { currentTab = Tab.SEARCH },
+                                    icon = {
+                                        Icon(
+                                            Icons.Default.Search,
+                                            contentDescription = "Search"
+                                        )
+                                    },
+                                    label = {
+                                        Text("Search", color = Color.White)
+                                    },
+                                    alwaysShowLabel = true,
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = selectedIconColor,
+                                        unselectedIconColor = unselectedColor,
+                                        selectedTextColor = unselectedColor,
+                                        unselectedTextColor = unselectedColor,
+                                        indicatorColor = Color.White
+                                    )
                                 )
+
                                 NavigationBarItem(
-                                    icon = { Icon(Icons.Default.Favorite, null) },
-                                    label = { Text("Saved") },
                                     selected = currentTab == Tab.FAVORITES,
-                                    onClick = { currentTab = Tab.FAVORITES }
+                                    onClick = { currentTab = Tab.FAVORITES },
+                                    icon = {
+                                        Icon(
+                                            Icons.Default.Favorite,
+                                            contentDescription = "Saved"
+                                        )
+                                    },
+                                    label = {
+                                        Text("Saved", color = Color.White)
+                                    },
+                                    alwaysShowLabel = true,
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = selectedIconColor,
+                                        unselectedIconColor = unselectedColor,
+                                        selectedTextColor = unselectedColor,
+                                        unselectedTextColor = unselectedColor,
+                                        indicatorColor = Color.White
+                                    )
                                 )
+
                                 NavigationBarItem(
-                                    icon = { Icon(Icons.Default.History, null) },
-                                    label = { Text("Recents") },
                                     selected = currentTab == Tab.RECENTS,
-                                    onClick = { currentTab = Tab.RECENTS }
+                                    onClick = { currentTab = Tab.RECENTS },
+                                    icon = {
+                                        Icon(
+                                            Icons.Default.History,
+                                            contentDescription = "Recents"
+                                        )
+                                    },
+                                    label = {
+                                        Text("Recents", color = Color.White)
+                                    },
+                                    alwaysShowLabel = true,
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = selectedIconColor,
+                                        unselectedIconColor = unselectedColor,
+                                        selectedTextColor = unselectedColor,
+                                        unselectedTextColor = unselectedColor,
+                                        indicatorColor = Color.White
+                                    )
                                 )
                             }
+
                         }
                     }
                 ) { padding ->
