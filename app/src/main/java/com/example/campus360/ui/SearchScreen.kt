@@ -43,7 +43,7 @@ fun SearchScreen(
     val showFilters = remember { mutableStateOf(false) }
     val selectedCategory = remember { mutableStateOf<String?>(null) }
     val selectedBuilding = remember { mutableStateOf<String?>(null) }
-    
+
     val filteredRooms = remember(rooms, selectedCategory.value, selectedBuilding.value) {
         rooms.filter { room ->
             matchesCategory(room, selectedCategory.value) && matchesBuilding(room, selectedBuilding.value)
@@ -67,7 +67,7 @@ fun SearchScreen(
                     Text(text = "Search", color = Color.White, style = MaterialTheme.typography.titleLarge)
                 }
                 Spacer(modifier = Modifier.height(12.dp))
-                
+
                 // search input with icon
                 Row(
                     modifier = Modifier
@@ -112,7 +112,7 @@ fun SearchScreen(
 
 
                 Spacer(modifier = Modifier.height(12.dp))
-                
+
                 // Filters button
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     FilterChip(
@@ -151,7 +151,7 @@ fun SearchScreen(
                             )
                         }
                     }
-                    
+
                     TextButton(
                         onClick = {
                             selectedCategory.value = null
@@ -186,7 +186,7 @@ fun SearchScreen(
         Column(modifier = Modifier
             .padding(horizontal = 16.dp)
             .weight(1f)) {
-            
+
             // Results count
             Text(
                 text = "${filteredRooms.size} Result${if (filteredRooms.size != 1) "s" else ""}",
@@ -194,7 +194,7 @@ fun SearchScreen(
                 color = Color.Gray,
                 modifier = Modifier.padding(bottom = 12.dp)
             )
-            
+
             LazyColumn(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(filteredRooms) { room ->
                     ResultCard(room, onClick = onRoomClick, favorites = favorites, onToggleFav = onToggleFav)
@@ -216,7 +216,7 @@ private fun FilterModal(
 ) {
     val categories = listOf("All", "classroom", "lab", "library", "cafeteria", "office", "study-room", "innovation")
     val buildings = listOf("All", "A", "B", "C", "G", "H", "J")
-    
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -242,14 +242,14 @@ private fun FilterModal(
                     Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.Black)
                 }
             }
-            
+
             Text("Refine your search by category and building", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
             Spacer(modifier = Modifier.height(12.dp))
-            
+
             // Category section
             Text("Category", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            
+
             FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 categories.forEach { category ->
                     FilterButton(
@@ -259,13 +259,13 @@ private fun FilterModal(
                     )
                 }
             }
-            
+
             Spacer(modifier = Modifier.height(16.dp))
-            
+
             // Building section
             Text("Building", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(8.dp))
-            
+
             FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 buildings.forEach { building ->
                     FilterButton(
@@ -275,9 +275,9 @@ private fun FilterModal(
                     )
                 }
             }
-            
+
             Spacer(modifier = Modifier.height(20.dp))
-            
+
             // Action buttons
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -292,7 +292,7 @@ private fun FilterModal(
                 ) {
                     Text("Clear All", color = Color.Black)
                 }
-                
+
                 Button(
                     onClick = onApply,
                     modifier = Modifier
@@ -354,11 +354,17 @@ private fun ResultCard(room: Room, onClick: (Room) -> Unit = {}, favorites: Set<
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = room.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(
+                    text = room.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.Black
+                )
+
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(text = "${room.building} • ${room.floor} Floor", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
             }
-            
+
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Surface(
                     modifier = Modifier.background(Color(0xFF2196F3), RoundedCornerShape(4.dp)).padding(4.dp),
