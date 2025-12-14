@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.unit.dp
 import com.example.campus360.data.Room
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,7 +56,7 @@ fun SearchScreen(
         // header with search bar
         Box(modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF1565C0), RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
+            .background(Color(0xFF2196F3), RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
             .padding(16.dp)
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -71,32 +72,45 @@ fun SearchScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color(0xFF757575), RoundedCornerShape(24.dp))
+                        .background(Color.White, RoundedCornerShape(24.dp)) // WHITE search bar
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("🔍", modifier = Modifier.padding(end = 8.dp))
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search",
+                        tint = Color.Gray,
+                        modifier = Modifier.padding(end = 8.dp)
+                    )
+
                     TextField(
                         value = query.value,
                         onValueChange = {
                             query.value = it
                             onSearch(it)
                         },
-                        placeholder = { Text("Search buildings, rooms, facilitie", color = Color.White.copy(alpha = 0.7f)) },
+                        placeholder = {
+                            Text(
+                                "Search buildings, rooms, facilities",
+                                color = Color.Gray
+                            )
+                        },
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(Color.Transparent),
-                        textStyle = androidx.compose.ui.text.TextStyle(color = Color.White),
+                        textStyle = androidx.compose.ui.text.TextStyle(color = Color.Black),
                         colors = TextFieldDefaults.colors(
                             focusedContainerColor = Color.Transparent,
                             unfocusedContainerColor = Color.Transparent,
+                            disabledContainerColor = Color.Transparent,
                             focusedIndicatorColor = Color.Transparent,
                             unfocusedIndicatorColor = Color.Transparent,
-                            cursorColor = Color.White
+                            cursorColor = Color.Black
                         )
                     )
                 }
-                
+
+
                 Spacer(modifier = Modifier.height(12.dp))
                 
                 // Filters button
@@ -106,12 +120,22 @@ fun SearchScreen(
                         onClick = { showFilters.value = !showFilters.value },
                         label = { Text("Filters") },
                         modifier = Modifier.padding(end = 8.dp),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = showFilters.value,
+                            borderColor = Color.White,
+                            selectedBorderColor = Color.White
+                        ),
+
+
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Color.White,
-                            selectedLabelColor = Color.Black,
-                            labelColor = Color.White
+                            containerColor = Color.Transparent,
+                            selectedContainerColor = Color.Transparent,
+                            labelColor = Color.White,
+                            selectedLabelColor = Color.White
                         )
                     )
+
                     val activeFilters = listOf(selectedCategory.value, selectedBuilding.value).count { it != null }
                     if (activeFilters > 0) {
                         Surface(
@@ -137,7 +161,7 @@ fun SearchScreen(
                         },
                         modifier = Modifier.padding(start = 8.dp)
                     ) {
-                        Text("Clear", color = Color(0xFF64B5F6))
+                        Text("Clear", color = Color.White)
                     }
                 }
             }
