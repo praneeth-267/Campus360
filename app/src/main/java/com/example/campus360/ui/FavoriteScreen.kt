@@ -1,4 +1,4 @@
-package com.example.campus360.ui
+  package com.example.campus360.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -17,7 +17,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.campus360.data.Room
+import com.example.campus360.domain.model.Room
 
 @Composable
 fun FavoritesScreen(
