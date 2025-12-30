@@ -8,7 +8,7 @@ Campus360 is a Android Application designed to help international students, new 
 campus staff members those who need quick and reliable navigation throughout
 the campus.
 
-### The Main fatures of the App:
+### The Main features of the App:
 
  * Search rooms by name/number.
  * Filter locations based on their type.
@@ -46,8 +46,8 @@ turns and long routes.
 | ----- | ----------------------- | ------------------------------------------------------------------ | ------------------------------------------------ | ----------------------- |
 | US1   | As a user,              | I want to search for a lecture room by name or number,             | so that I can arrive on time without confusion.  |  - User types room name/number<br> - matching rooms appear <br> - the result shows the directions <br> - if nothing found, it shows "room not found"             |
 | US2   | As a user,              | I want to filter locations based on their type,                    | so that I have an overview of all meeting rooms. | - User can choose a category. <br> - only matching rooms will be shown. <br> - User can remove the filter.              |
-| US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.  | - When the user press the navigate button.<br> - The map shows the directions. <br> -  GPS is used to navigate the user in correct direction,By updating as they move.     |
-| US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | - The app shows important places in the campus.<br> -  It has small description and navigation buttons. <br> -So that that the use can see more info or navigate to the place.                  |
+| US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.  | - When the user press the navigate button the map shows the directions. <br> -  GPS is used to navigate the user in correct direction,By updating as they move.     |
+| US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | - The app shows important places in the campus.<br> -  It has small description and navigation buttons. <br> -So that the use can see more info or navigate to the place.                  |
 | US5   | As a User,                 |I want to save frequently visited locations as favorites |  To quickly access them without searching again                                                    | - The user can tap on star to save the room.<br> - The saved rooms appear in the favorites. <br> - User can remove the favorites, By unstar them.                      |
 | US6   | As a user                    | I want to access the campus map even without an internet connection                                                               | Navigate the campus when offline                                             |- Recent maps and rooms saves automatically.<br> - If the user has poor network, he can use them.                    |
 | US7   | As a user                    | I want to switch the app to dark mode                                                               | Reduce eye strain and improve readability in low-lighte nvironments                                             |- User can turn dark mode on/off in settings. <br> - App changes theme immediately.                    |
