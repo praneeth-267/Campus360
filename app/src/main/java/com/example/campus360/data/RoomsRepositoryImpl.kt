@@ -1,50 +1,88 @@
-package com.example.campus360.data
+package com.example.campus360.data.repository
 
 import android.content.Context
+import com.example.campus360.domain.model.Room
+import com.example.campus360.domain.repository.RoomsRepository
 import org.json.JSONObject
 import java.nio.charset.Charset
 
-class RoomsRepositoryImpl(private val context: Context) {
-    suspend fun getAllRooms(): List<Room> {
-        return try {
-            val input = context.assets.open("Rooms.json")
-            val size = input.available()
-            val buffer = ByteArray(size)
+
+class RoomsRepositoryImpl(private val context: Context) : RoomsRepository {
+    override fun getAllRooms(): List<Room> {
+        val results = mutableListOf<Room>()
+        val files = listOf("Rooms.json", "special_rooms.json")
+        files.forEach { file ->
+            try {
+                val input = context.assets.open(file)
+                val buffer = ByteArray(input.available())
+                input.read(buffer)
+                input.close()
+
+                val json = JSONObject(String(buffer, Charset.forName("UTF-8")))
+                val arr = json.getJSONArray("rooms")
+
+                for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    results.add(
+                        Room(
+                            id = o.optString("id", "unknown-$i"),
+                            name = o.optString("name", "Room $i"),
+                            building = o.optString("building", ""),
+                            floor = o.optInt("floor", 0),
+                            type = o.optString("type", "classroom"),
+                            description = o.optString("description", ""),
+                            directions = o.optString("directions", "")
+                        )
+                    )
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+        return results
+    }
+
+    override fun getRoomById(id: String): Room? =
+        getAllRooms().find { it.id == id }
+
+    override fun searchRooms(query: String): List<Room> {
+        val allRooms = getAllRooms()
+        return allRooms.filter {
+            it.name.contains(query, ignoreCase = true) ||
+                    it.building.contains(query, ignoreCase = true) ||
+                    it.description.contains(query, ignoreCase = true) ||
+                    it.type.contains(query, ignoreCase = true)
+        }
+    }
+
+    fun getSpecialRooms(): List<Room> {
+        val results = mutableListOf<Room>()
+        try {
+            val input = context.assets.open("special_rooms.json")
+            val buffer = ByteArray(input.available())
             input.read(buffer)
             input.close()
-            val jsonStr = String(buffer, Charset.forName("UTF-8"))
-            val root = JSONObject(jsonStr)
-            val arr = root.getJSONArray("rooms")
-            val list = mutableListOf<Room>()
+
+            val json = JSONObject(String(buffer, Charset.forName("UTF-8")))
+            val arr = json.getJSONArray("rooms")
+
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
-                val id = o.optString("id", "unknown-$i")
-                val name = o.optString("name", id)
-                val building = o.optString("building", "")
-                val floor = o.optInt("floor", 0)
-                val type = o.optString("type", "other")
-                val description = o.optString("description", "")
-                // Matches the Room shape used in your activities (id, name, building, floor, type, description)
-                list.add(Room(id = id, name = name, building = building, floor = floor, type = type, description = description))
+                results.add(
+                    Room(
+                        id = o.optString("id", "unknown-$i"),
+                        name = o.optString("name", "Room $i"),
+                        building = o.optString("building", ""),
+                        floor = o.optInt("floor", 0),
+                        type = o.optString("type", "classroom"),
+                        description = o.optString("description", ""),
+                        directions = o.optString("directions", "")
+                    )
+                )
             }
-            list
         } catch (e: Exception) {
-            emptyList()
+            e.printStackTrace()
         }
-    }
-
-    suspend fun getRoomById(id: String): Room? {
-        return getAllRooms().firstOrNull { it.id == id }
-    }
-
-    suspend fun searchRooms(query: String): List<Room> {
-        if (query.isBlank()) return getAllRooms()
-        val q = query.lowercase()
-        return getAllRooms().filter {
-            it.name.lowercase().contains(q) ||
-                    it.id.lowercase().contains(q) ||
-                    it.building.lowercase().contains(q) ||
-                    it.type.lowercase().contains(q)
-        }
+        return results
     }
 }
