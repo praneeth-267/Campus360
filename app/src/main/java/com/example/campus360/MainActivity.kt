@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            // Force app palette instead of device dynamic colors so mobile devices match design
+            
             Campus360Theme(darkTheme = false, dynamicColor = false) {
                 val coroutineScope = rememberCoroutineScope()
 
