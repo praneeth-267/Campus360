@@ -7,14 +7,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.campus360.domain.model.Room
@@ -32,22 +31,22 @@ fun RecentsScreen(
 ) {
     Column(modifier = Modifier
         .fillMaxSize()
-        .background(Color.White)) {
-        // header
+        .background(MaterialTheme.colorScheme.background)) {
+       
         Box(modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF2196F3), RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
+            .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
             .padding(16.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = Color.White) }
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = MaterialTheme.colorScheme.onPrimary) }
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(text = "Recent", color = Color.White, style = MaterialTheme.typography.titleLarge)
-                    Text(text = "Your search history", color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodySmall)
+                    Text(text = "Recent", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.titleLarge)
+                    Text(text = "Your search history", color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f), style = MaterialTheme.typography.bodySmall)
                 }
-                Surface(shape = CircleShape, color = Color.White.copy(alpha = 0.12f)) {
+                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.12f)) {
                     Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                        Text(text = "⏱", color = Color.White)
+                        Text(text = "⏱", color = MaterialTheme.colorScheme.onPrimary)
                     }
                 }
             }
@@ -58,7 +57,7 @@ fun RecentsScreen(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text(text = "${rooms.size} recent searches", style = MaterialTheme.typography.bodySmall)
-                if (rooms.isNotEmpty()) TextButton(onClick = onClearAll) { Text(text = "Clear All", color = Color(0xFF2196F3)) }
+                if (rooms.isNotEmpty()) TextButton(onClick = onClearAll) { Text(text = "Clear All", color = MaterialTheme.colorScheme.primary) }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -67,13 +66,13 @@ fun RecentsScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
                     Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(text = "No recent searches", style = MaterialTheme.typography.titleMedium)
+                        Text(text = "No recent searches", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(text = "Your recent locations will appear here.", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                        Text(text = "Your recent locations will appear here.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             } else {
@@ -99,7 +98,7 @@ private fun RecentDetailCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -107,18 +106,18 @@ private fun RecentDetailCard(
                 Box(modifier = Modifier
                     .size(40.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFFE3F2FD)), contentAlignment = Alignment.Center) {
-                    Text(text = "⏱", color = Color(0xFF2196F3))
+                    .background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
+                    Text(text = "⏱", color = MaterialTheme.colorScheme.primary)
                 }
 
                 Spacer(modifier = Modifier.width(12.dp))
 
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(text = room.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(text = room.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text(text = "${room.building} • ${room.floor} Floor", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                    Text(text = "${room.building} • ${room.floor} Floor", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(text = room.description.ifBlank { "No description available." }, style = MaterialTheme.typography.bodySmall)
+                    Text(text = room.description.ifBlank { "No description available." }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
                 }
             }
 
@@ -126,14 +125,14 @@ private fun RecentDetailCard(
 
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                 Column {
-                    Text(text = "📍 350m  ~5 mins walk", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                    Text(text = "📍 350m  ~5 mins walk", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row {
                     IconButton(onClick = { onToggleFav(room) }) {
                         Text(text = if (favorites.contains(room.id)) "❤" else "♡")
                     }
-                    Button(onClick = { onNavigate(room) }, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2196F3))) {
-                        Text(text = "Navigate Again")
+                    Button(onClick = { onNavigate(room) }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) {
+                        Text(text = "Navigate Again", color = MaterialTheme.colorScheme.onPrimary)
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     IconButton(onClick = { onRemove(room) }) { Icon(Icons.Default.Delete, contentDescription = "Remove") }

@@ -188,7 +188,7 @@ class MainActivity : ComponentActivity() {
                                 onBack = { currentTab = Tab.HOME }
                             )
 
-                            Tab.FAVORITES -> FavoritesScreen(
+                            Tab.FAVORITES -> SavedRoomsScreen(
                                 rooms = rooms.filter { favorites.contains(it.id) },
                                 favorites = favorites.toSet(),
                                 onRoomClick = {
