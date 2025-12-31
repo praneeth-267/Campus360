@@ -16,7 +16,7 @@ import com.example.campus360.ui.theme.Campus360Theme
 class MainActivity : ComponentActivity() {
 
     private enum class Tab {
-        HOME, SEARCH, FAVORITES, RECENTS, DETAILS
+        HOME, SEARCH, FAVORITES, RECENTS, EXPLORE
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,11 +29,10 @@ class MainActivity : ComponentActivity() {
         } catch (e: Exception) {
             emptyList()
         }
-
         setContent {
-            
-            Campus360Theme(darkTheme = false, dynamicColor = false) {
-                val coroutineScope = rememberCoroutineScope()
+
+            // Force app palette instead of device dynamic colors so mobile devices match design
+            Campus360Theme { 
 
                 var currentTab by remember { mutableStateOf(Tab.HOME) }
                 var previousTab by remember { mutableStateOf(Tab.HOME) }
@@ -48,7 +47,7 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(
                     bottomBar = {
-                        if (currentTab != Tab.DETAILS) {
+                        if (currentTab != Tab.EXPLORE) {
                             val colors = MaterialTheme.colorScheme
                             NavigationBar(
                                 containerColor = colors.surface
@@ -60,10 +59,7 @@ class MainActivity : ComponentActivity() {
                                     selected = currentTab == Tab.HOME,
                                     onClick = { currentTab = Tab.HOME },
                                     icon = {
-                                        Icon(
-                                            Icons.Default.Home,
-                                            contentDescription = "Home"
-                                        )
+                                        Icon(Icons.Default.Home, contentDescription = "Home")
                                     },
                                     label = { Text("Home") },
                                     alwaysShowLabel = true,
@@ -80,10 +76,7 @@ class MainActivity : ComponentActivity() {
                                     selected = currentTab == Tab.SEARCH,
                                     onClick = { currentTab = Tab.SEARCH },
                                     icon = {
-                                        Icon(
-                                            Icons.Default.Search,
-                                            contentDescription = "Search"
-                                        )
+                                        Icon(Icons.Default.Search, contentDescription = "Search")
                                     },
                                     label = { Text("Search") },
                                     alwaysShowLabel = true,
@@ -100,10 +93,7 @@ class MainActivity : ComponentActivity() {
                                     selected = currentTab == Tab.FAVORITES,
                                     onClick = { currentTab = Tab.FAVORITES },
                                     icon = {
-                                        Icon(
-                                            Icons.Default.Favorite,
-                                            contentDescription = "Saved"
-                                        )
+                                        Icon(Icons.Default.Favorite, contentDescription = "Saved")
                                     },
                                     label = { Text("Saved") },
                                     alwaysShowLabel = true,
@@ -120,10 +110,7 @@ class MainActivity : ComponentActivity() {
                                     selected = currentTab == Tab.RECENTS,
                                     onClick = { currentTab = Tab.RECENTS },
                                     icon = {
-                                        Icon(
-                                            Icons.Default.History,
-                                            contentDescription = "Recents"
-                                        )
+                                        Icon(Icons.Default.History, contentDescription = "Recents")
                                     },
                                     label = { Text("Recents") },
                                     alwaysShowLabel = true,
@@ -155,14 +142,19 @@ class MainActivity : ComponentActivity() {
                                     recents.remove(it)
                                     recents.add(0, it)
                                     previousTab = Tab.HOME
-                                    currentTab = Tab.DETAILS
+                                    currentTab = Tab.HOME
                                 },
                                 onToggleFav = {
                                     if (favorites.contains(it.id)) favorites.remove(it.id)
                                     else favorites.add(it.id)
                                 },
                                 onSearchClick = { currentTab = Tab.SEARCH },
-                                onQuickAccess = { quickAccessFilter = it }
+                                onQuickAccess = { quickAccessFilter = it },
+                                onExploreClick = {
+                                    previousTab = Tab.HOME
+                                    currentTab = Tab.EXPLORE
+                                },
+
                             )
 
                             Tab.SEARCH -> SearchScreen(
@@ -179,7 +171,7 @@ class MainActivity : ComponentActivity() {
                                     recents.remove(it)
                                     recents.add(0, it)
                                     previousTab = Tab.SEARCH
-                                    currentTab = Tab.DETAILS
+                                    currentTab = Tab.HOME
                                 },
                                 onToggleFav = {
                                     if (favorites.contains(it.id)) favorites.remove(it.id)
@@ -194,13 +186,17 @@ class MainActivity : ComponentActivity() {
                                 onRoomClick = {
                                     selectedRoom = it
                                     previousTab = Tab.FAVORITES
-                                    currentTab = Tab.DETAILS
+                                    currentTab = Tab.HOME
                                 },
                                 onToggleFav = {
                                     if (favorites.contains(it.id)) favorites.remove(it.id)
                                     else favorites.add(it.id)
                                 },
-                                onNavigate = { },
+                                onNavigate = {
+                                    selectedRoom = it
+                                    previousTab = Tab.FAVORITES
+                                    currentTab = Tab.EXPLORE
+                                },
                                 onRemove = { favorites.remove(it.id) },
                                 onBack = { currentTab = Tab.HOME }
                             )
@@ -211,23 +207,48 @@ class MainActivity : ComponentActivity() {
                                 onRoomClick = {
                                     selectedRoom = it
                                     previousTab = Tab.RECENTS
-                                    currentTab = Tab.DETAILS
+                                    currentTab = Tab.HOME
                                 },
                                 onToggleFav = {
                                     if (favorites.contains(it.id)) favorites.remove(it.id)
                                     else favorites.add(it.id)
                                 },
-                                onNavigate = { },
+                                onNavigate = {
+                                    selectedRoom = it
+                                    previousTab = Tab.RECENTS
+                                    currentTab = Tab.EXPLORE
+                                },
                                 onRemove = { recents.remove(it) },
                                 onClearAll = { recents.clear() },
                                 onBack = { currentTab = Tab.HOME }
                             )
 
-                            Tab.DETAILS -> DetailsScreen(
-                                room = selectedRoom,
-                                onBack = { currentTab = previousTab },
-                                onNavigate = { }
+
+                            Tab.EXPLORE -> ExploreScreen(
+                                context = this@MainActivity,
+                                onBack = { currentTab = Tab.HOME },
+                                onNavigateToPOI = { poi ->
+                                    // Find room by ID and navigate
+                                    poi.roomId?.let { roomId ->
+                                        selectedRoom = rooms.find { it.id == roomId }
+                                        selectedRoom?.let {
+                                            recents.remove(it)
+                                            recents.add(0, it)
+                                            previousTab = Tab.EXPLORE
+                                            currentTab = Tab.EXPLORE
+                                        }
+                                    }
+                                },
+                                onPOIDetails = { poi ->
+                                    // Show room details
+                                    poi.roomId?.let { roomId ->
+                                        selectedRoom = rooms.find { it.id == roomId }
+                                        previousTab = Tab.EXPLORE
+                                        currentTab = Tab.HOME
+                                    }
+                                }
                             )
+
                         }
                     }
                 }
