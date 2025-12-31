@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            // Force app palette instead of device dynamic colors so mobile devices match design
+            
             Campus360Theme(darkTheme = false, dynamicColor = false) {
                 val coroutineScope = rememberCoroutineScope()
 
@@ -188,7 +188,7 @@ class MainActivity : ComponentActivity() {
                                 onBack = { currentTab = Tab.HOME }
                             )
 
-                            Tab.FAVORITES -> FavoritesScreen(
+                            Tab.FAVORITES -> SavedRoomsScreen(
                                 rooms = rooms.filter { favorites.contains(it.id) },
                                 favorites = favorites.toSet(),
                                 onRoomClick = {
