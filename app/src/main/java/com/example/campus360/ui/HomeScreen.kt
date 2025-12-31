@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.example.campus360.domain.model.Room
 import com.example.campus360.ui.components.TopHeader
 import com.example.campus360.ui.components.QuickAccessButton
+import com.example.campus360.ui.components.RoomGridItem
 import com.example.campus360.ui.theme.ThemeMode
 
 @Composable
@@ -143,7 +144,13 @@ fun HomeScreen(
             ) {
                 rowList.forEach { room ->
                     val isFav = favorites.contains(room.id)
-
+                    RoomGridItem(
+                        room = room,
+                        modifier = Modifier.weight(1f),
+                        onClick = onRoomClick,
+                        onToggleFav = onToggleFav,
+                        isFavorite = isFav
+                    )
                 }
 
                 if (rowList.size == 1)
