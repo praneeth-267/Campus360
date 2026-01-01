@@ -12,11 +12,14 @@ import androidx.compose.ui.Modifier
 import com.example.campus360.domain.model.Room
 import com.example.campus360.ui.*
 import com.example.campus360.ui.theme.Campus360Theme
+import com.example.campus360.ui.theme.ThemeMode
+import com.example.campus360.ui.theme.ThemePreferences
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
     private enum class Tab {
-        HOME, SEARCH, FAVORITES, RECENTS, DETAILS, MAP, EXPLORE
+        HOME, SEARCH, FAVORITES, RECENTS, DETAILS, MAP, EXPLORE,
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +35,11 @@ class MainActivity : ComponentActivity() {
 
 
         setContent {
-            Campus360Theme(darkTheme = false, dynamicColor = false) {
+            val themePreferences = remember { ThemePreferences(this@MainActivity) }
+            val currentThemeMode = themePreferences.themeMode.collectAsState(initial = ThemeMode.SYSTEM)
+            val coroutineScope = rememberCoroutineScope()
+
+            Campus360Theme(themeMode = currentThemeMode.value, dynamicColor = false) {
 
                 var currentTab by remember { mutableStateOf(Tab.HOME) }
                 var previousTab by remember { mutableStateOf(Tab.HOME) }
@@ -47,7 +54,7 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(
                     bottomBar = {
-                        if (currentTab != Tab.DETAILS && currentTab != Tab.MAP && currentTab != Tab.EXPLORE) {
+                        if (currentTab != Tab.DETAILS && currentTab != Tab.MAP && currentTab != Tab.EXPLORE ) {
                             val colors = MaterialTheme.colorScheme
                             NavigationBar(
                                 containerColor = colors.surface
@@ -134,8 +141,6 @@ class MainActivity : ComponentActivity() {
                                         indicatorColor = colors.surfaceVariant
                                     )
                                 )
-
-
                             }
 
                         }
@@ -168,7 +173,12 @@ class MainActivity : ComponentActivity() {
                                     previousTab = Tab.HOME
                                     currentTab = Tab.EXPLORE
                                 },
-
+                                currentTheme = currentThemeMode.value,
+                                onThemeChanged = { newTheme ->
+                                    coroutineScope.launch {
+                                        themePreferences.setThemeMode(newTheme)
+                                    }
+                                }
                             )
 
                             Tab.SEARCH -> SearchScreen(
@@ -270,7 +280,7 @@ class MainActivity : ComponentActivity() {
                                         }
                                     }
                                 },
-                                onPOIDetails = { poi ->
+                                onPOIDetails = { poi -> 
                                     poi.roomId?.let { roomId ->
                                         selectedRoom = rooms.find { it.id == roomId }
                                         previousTab = Tab.EXPLORE
@@ -279,7 +289,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             )
 
-                            
+                           
                         }
                     }
                 }

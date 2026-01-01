@@ -35,8 +35,13 @@ fun TopHeader(
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
-            
-
+            if (currentTheme != null && onThemeChanged != null) {
+                ThemeToggleButton(
+                    currentTheme = currentTheme,
+                    onThemeChanged = onThemeChanged,
+                    tint = MaterialTheme.colorScheme.onPrimary
+                )
+            }
         }
     }
 }
