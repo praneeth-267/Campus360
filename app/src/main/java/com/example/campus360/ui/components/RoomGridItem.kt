@@ -11,10 +11,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.campus360.domain.model.Room
 
-/**
- * RoomGridItem - A grid cell displaying room information
- * Used in grid layouts to show room details compactly
- */
+
 @Composable
 fun RoomGridItem(
     room: Room,

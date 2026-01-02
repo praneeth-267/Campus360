@@ -72,18 +72,18 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    QuickAccessButton(
+                     QuickAccessButton(
                         modifier = Modifier.weight(1f),
-                        name = "Innovation Library",
-                        building = "Building A",
-                        distance = "200m",
-                        onClick = { onQuickAccess("library") }
+                        name = "Computer Lab 301",
+                        building = "Building H",
+                        onClick = { onQuickAccess("lab") }
                     )
                     QuickAccessButton(
                         modifier = Modifier.weight(1f),
                         name = "Main Cafeteria",
-                        building = "Student Center",
-                        distance = "150m",
+                        building = "Building J",
+                        timing = "Mon-Fri 10:00 - 14:00",
+                        timing2 = "Lunch is served 11:30 - 13:30",
                         onClick = { onQuickAccess("cafeteria") }
                     )
                 }
@@ -94,12 +94,13 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    QuickAccessButton(
+                     QuickAccessButton(
                         modifier = Modifier.weight(1f),
-                        name = "Computer Lab 301",
-                        building = "Building C",
-                        distance = "350m",
-                        onClick = { onQuickAccess("lab") }
+                        name = "Innovation Library",
+                        building = "Building H",
+                        timing = "Weekdays: 08:00-20:00",
+                        timing2 = "Weekends: 12:00-16:00",
+                        onClick = { onQuickAccess("library") }
                     )
                 }
             }
