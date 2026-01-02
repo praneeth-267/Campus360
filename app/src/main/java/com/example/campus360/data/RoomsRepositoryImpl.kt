@@ -2,6 +2,7 @@ package com.example.campus360.data.repository
 
 import android.content.Context
 import com.example.campus360.domain.model.Room
+import com.example.campus360.domain.model.CampusService
 import com.example.campus360.domain.repository.RoomsRepository
 import org.json.JSONObject
 import java.nio.charset.Charset
@@ -77,6 +78,40 @@ class RoomsRepositoryImpl(private val context: Context) : RoomsRepository {
                         type = o.optString("type", "classroom"),
                         description = o.optString("description", ""),
                         directions = o.optString("directions", "")
+                    )
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return results
+    }
+
+    fun getAllServices(): List<CampusService> {
+        val results = mutableListOf<CampusService>()
+        try {
+            val input = context.assets.open("services.json")
+            val buffer = ByteArray(input.available())
+            input.read(buffer)
+            input.close()
+
+            val json = JSONObject(String(buffer, Charset.forName("UTF-8")))
+            val arr = json.getJSONArray("services")
+
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                results.add(
+                    CampusService(
+                        id = o.optString("id", "unknown-$i"),
+                        name = o.optString("name", "Service $i"),
+                        description = o.optString("description", ""),
+                        serviceType = o.optString("serviceType", ""),
+                        building = o.optString("building", ""),
+                        floor = o.optInt("floor", 0),
+                        phone = o.optString("phone", ""),
+                        email = o.optString("email", ""),
+                        hours = o.optString("hours", ""),
+                        icon = o.optString("icon", "")
                     )
                 )
             }

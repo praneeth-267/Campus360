@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import com.example.campus360.domain.model.Room
+import com.example.campus360.domain.model.CampusService
 import com.example.campus360.ui.*
 import com.example.campus360.ui.theme.Campus360Theme
 import com.example.campus360.ui.theme.ThemeMode
@@ -19,7 +20,7 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
 
     private enum class Tab {
-        HOME, SEARCH, FAVORITES, RECENTS, DETAILS, MAP, EXPLORE,
+        HOME, SEARCH, FAVORITES, RECENTS, DETAILS, MAP, EXPLORE, SERVICES
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,12 +34,19 @@ class MainActivity : ComponentActivity() {
             emptyList()
         }
 
+        val initialServices = try {
+            val repo = com.example.campus360.data.repository.RoomsRepositoryImpl(this)
+            repo.getAllServices()
+        } catch (e: Exception) {
+            emptyList()
+        }
 
         setContent {
             val themePreferences = remember { ThemePreferences(this@MainActivity) }
             val currentThemeMode = themePreferences.themeMode.collectAsState(initial = ThemeMode.SYSTEM)
             val coroutineScope = rememberCoroutineScope()
 
+            // Force app palette instead of device dynamic colors so mobile devices match design
             Campus360Theme(themeMode = currentThemeMode.value, dynamicColor = false) {
 
                 var currentTab by remember { mutableStateOf(Tab.HOME) }
@@ -47,6 +55,7 @@ class MainActivity : ComponentActivity() {
                 var quickAccessFilter by remember { mutableStateOf<String?>(null) }
 
                 val rooms = remember { mutableStateListOf<Room>().apply { addAll(initialRooms) } }
+                val services = remember { mutableStateListOf<CampusService>().apply { addAll(initialServices) } }
                 val favorites = remember { mutableStateListOf<String>() }
                 val recents = remember { mutableStateListOf<Room>() }
 
@@ -54,7 +63,7 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(
                     bottomBar = {
-                        if (currentTab != Tab.DETAILS && currentTab != Tab.MAP && currentTab != Tab.EXPLORE ) {
+                        if (currentTab != Tab.DETAILS && currentTab != Tab.MAP && currentTab != Tab.EXPLORE && currentTab != Tab.SERVICES) {
                             val colors = MaterialTheme.colorScheme
                             NavigationBar(
                                 containerColor = colors.surface
@@ -141,6 +150,26 @@ class MainActivity : ComponentActivity() {
                                         indicatorColor = colors.surfaceVariant
                                     )
                                 )
+
+                                NavigationBarItem(
+                                    selected = currentTab == Tab.SERVICES,
+                                    onClick = { currentTab = Tab.SERVICES },
+                                    icon = {
+                                        Icon(
+                                            Icons.Default.Info,
+                                            contentDescription = "Services"
+                                        )
+                                    },
+                                    label = { Text("Services") },
+                                    alwaysShowLabel = true,
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = selectedIconColor,
+                                        unselectedIconColor = unselectedColor,
+                                        selectedTextColor = selectedIconColor,
+                                        unselectedTextColor = unselectedColor,
+                                        indicatorColor = colors.surfaceVariant
+                                    )
+                                )
                             }
 
                         }
@@ -167,7 +196,6 @@ class MainActivity : ComponentActivity() {
                                     if (favorites.contains(it.id)) favorites.remove(it.id)
                                     else favorites.add(it.id)
                                 },
-                                onSearchClick = { currentTab = Tab.SEARCH },
                                 onQuickAccess = { quickAccessFilter = it },
                                 onExploreClick = {
                                     previousTab = Tab.HOME
@@ -270,6 +298,7 @@ class MainActivity : ComponentActivity() {
                                 context = this@MainActivity,
                                 onBack = { currentTab = Tab.HOME },
                                 onNavigateToPOI = { poi ->
+                                    // Find room by ID and navigate
                                     poi.roomId?.let { roomId ->
                                         selectedRoom = rooms.find { it.id == roomId }
                                         selectedRoom?.let {
@@ -280,7 +309,8 @@ class MainActivity : ComponentActivity() {
                                         }
                                     }
                                 },
-                                onPOIDetails = { poi -> 
+                                onPOIDetails = { poi ->
+                                    // Show room details
                                     poi.roomId?.let { roomId ->
                                         selectedRoom = rooms.find { it.id == roomId }
                                         previousTab = Tab.EXPLORE
@@ -289,7 +319,10 @@ class MainActivity : ComponentActivity() {
                                 }
                             )
 
-                           
+                            Tab.SERVICES -> ServiceDirectoryScreen(
+                                services = services,
+                                onBack = { currentTab = Tab.HOME }
+                            )
                         }
                     }
                 }
