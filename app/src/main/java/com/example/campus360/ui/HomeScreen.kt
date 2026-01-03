@@ -83,7 +83,7 @@ fun HomeScreen(
                         name = "Main Cafeteria",
                         building = "Building J",
                         timing = "Mon-Fri 10:00 - 14:00",
-                        timing2 = "Lunch is served 11:30 - 13:30",
+                        timing2 = "Lunch 11:30 - 13:30",
                         onClick = { onQuickAccess("cafeteria") }
                     )
                 }
