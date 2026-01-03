@@ -35,17 +35,7 @@ private fun getIconForType(type: String): String = when (type.lowercase()) {
     else -> "📍"
 }
 
-// Distance mapping based on building
-private fun getDistanceForBuilding(building: String): String = when (building) {
-    "A" -> "250m away"
-    "B" -> "300m away"
-    "C" -> "200m away"
-    "D" -> "350m away"
-    "G" -> "400m away"
-    "H" -> "280m away"
-    "J" -> "180m away"
-    else -> "~150-400m away"
-}
+
 
 @Composable
 fun ExploreScreen(
@@ -70,7 +60,7 @@ fun ExploreScreen(
                         building = room.building,
                         floor = room.floor,
                         icon = getIconForType(room.type),
-                        distance = getDistanceForBuilding(room.building),
+                        distance = "",
                         roomId = room.id
                     )
                 }

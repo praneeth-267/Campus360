@@ -25,7 +25,6 @@ fun ServiceDirectoryScreen(
     services: List<CampusService>,
     onBack: () -> Unit
 ) {
-    var searchQuery by remember { mutableStateOf("") }
     var selectedService by remember { mutableStateOf<CampusService?>(null) }
 
     if (selectedService != null) {
@@ -33,13 +32,6 @@ fun ServiceDirectoryScreen(
             service = selectedService!!,
             onDismiss = { selectedService = null }
         )
-    }
-
-    val filteredServices = services.filter {
-        searchQuery.isBlank() ||
-                it.name.contains(searchQuery, true) ||
-                it.serviceType.contains(searchQuery, true) ||
-                it.description.contains(searchQuery, true)
     }
 
     Column(
@@ -85,25 +77,7 @@ fun ServiceDirectoryScreen(
             }
         }
 
-        // Search Bar
-        TextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            placeholder = { Text("Search services...") },
-            singleLine = true,
-            shape = RoundedCornerShape(12.dp),
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                unfocusedTextColor = MaterialTheme.colorScheme.onSurface
-            )
-        )
-
-        if (filteredServices.isEmpty()) {
+        if (services.isEmpty()) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -124,7 +98,7 @@ fun ServiceDirectoryScreen(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(filteredServices) { service ->
+                items(services) { service ->
                     ServiceCard(
                         service = service,
                         onClick = { selectedService = service }
