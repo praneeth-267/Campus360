@@ -1,35 +1,35 @@
 {
   "services": [
     {
-      "id": "campus-support",
+      "id": "A1CSD",
       "name": "Campus Support Department",
       "description": "The department for campus support works to create a safe, well-functioning and pleasant environment for everyone at BTH. Responsible for a wide range of areas related to operation and management of the university.",
       "serviceType": "support",
       "building": "A",
-      "floor": 2,
+      "floor": 1,
       "phone": "0455-38 51 01",
       "email": "info@bth.se",
       "hours": "Mon-Fri 8:00 AM - 5:00 PM",
       "icon": "🏢"
     },
     {
-      "id": "education-support",
+      "id": "J2DES",
       "name": "Department of Education Support",
       "description": "Responsible for admission to basic and advanced levels, processing scholarships and tuition fees, and issuing diplomas for all education levels.",
       "serviceType": "academic",
-      "building": "B",
-      "floor": 3,
+      "building": "J",
+      "floor": 2,
       "phone": "0455-38 51 01",
       "email": "antagning@bth.se",
       "hours": "Mon-Fri 8:00 AM - 5:00 PM",
       "icon": "🎓"
     },
     {
-      "id": "library",
+      "id": "H1LIB",
       "name": "Library and Student Support",
       "description": "Provides library services and collaboration with other libraries. Located at Valhallavägen 1, Karlskrona.",
       "serviceType": "support",
-      "building": "C",
+      "building": "H",
       "floor": 1,
       "phone": "0455-38 51 01",
       "email": "biblioteket@bth.se",
@@ -37,76 +37,40 @@
       "icon": "📚"
     },
     {
-      "id": "economics",
+      "id": "J4ECO",
       "name": "Economics Department",
       "description": "Responsible for BTH's financial administration and financial management with high efficiency and quality standards.",
       "serviceType": "support",
-      "building": "D",
-      "floor": 2,
+      "building": "J",
+      "floor": 4,
       "phone": "0455-38 51 01",
       "email": "finance@bth.se",
       "hours": "Mon-Fri 8:00 AM - 5:00 PM",
       "icon": "💰"
     },
     {
-      "id": "university-services",
-      "name": "Unit for University Services",
-      "description": "Reviews and registers applications from applicants for higher education to all universities in Sweden. Located in Room C228, Karlskrona.",
-      "serviceType": "academic",
-      "building": "C",
-      "floor": 2,
-      "phone": "0455-385622",
-      "email": "asa.robertsson@bth.se",
-      "hours": "Mon-Fri 8:00 AM - 5:00 PM",
-      "icon": "📋"
-    },
-    {
-      "id": "hr-department",
-      "name": "HR Department",
-      "description": "Responsible for developing BTH as an attractive employer with strategic support on personnel, work environment and organization matters.",
-      "serviceType": "support",
-      "building": "E",
-      "floor": 2,
-      "phone": "0455-38 51 01",
-      "email": "hrsupport@bth.se",
-      "hours": "Mon-Fri 8:00 AM - 5:00 PM",
-      "icon": "👥"
-    },
-    {
-      "id": "university-office",
+      "id": "J4UO",
       "name": "University Office",
       "description": "Provides support to principals, deans, academic councils and committees in academic matters and innovation consultancy.",
       "serviceType": "academic",
-      "building": "A",
-      "floor": 3,
+      "building": "J",
+      "floor": 4,
       "phone": "0455-38 51 01",
       "email": "innovationoffice@bth.se",
       "hours": "Mon-Fri 8:00 AM - 5:00 PM",
       "icon": "🎯"
     },
     {
-      "id": "it-services",
+      "id": "J2ITS",
       "name": "IT Services Department",
       "description": "Provides efficient and standardised IT services that meet the requirements and needs of BTH's students and staff.",
       "serviceType": "support",
-      "building": "B",
-      "floor": 1,
+      "building": "J",
+      "floor": 2,
       "phone": "0455-38 51 00",
       "email": "ithelpdesk@bth.se",
       "hours": "Mon-Fri 8:00 AM - 5:00 PM",
       "icon": "💻"
-    },
-    {
-      "id": "communications",
-      "name": "Communications Department",
-      "description": "Responsible for communication strategies, brand work, advertising, events, social media, and websites for BTH.",
-      "serviceType": "support",
-      "building": "G",
-      "floor": 2,
-      "phone": "0455-38 51 01",
-      "email": "kommunikation@bth.se",
-      "hours": "Mon-Fri 8:00 AM - 5:00 PM",
-      "icon": "📢"
     }
   ]
 }

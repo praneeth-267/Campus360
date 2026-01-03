@@ -4,47 +4,15 @@
       "id": "A101",
       "name": "Reception",
       "building": "A",
-      "floor": 0,
+      "floor": 1,
       "type": "service",
       "description": "Reception in Building A helping with parking permits, BTH card and general information."
-    },
-    {
-      "id": "C247",
-      "name": "Serenity Room C247",
-      "building": "C",
-      "floor": 2,
-      "type": "wellness",
-      "description": "Quiet room intended for reflection and relaxation."
-    },
-    {
-      "id": "D101",
-      "name": "Research and Education Clinic",
-      "building": "D",
-      "floor": 0,
-      "type": "academic",
-      "description": "Clinic area used for educational and research activities."
-    },
-    {
-      "id": "G010",
-      "name": "Makerspace",
-      "building": "G",
-      "floor": 0,
-      "type": "innovation",
-      "description": "Space with tools and equipment for student innovation projects."
-    },
-    {
-      "id": "G020",
-      "name": "Innovation Labs",
-      "building": "G",
-      "floor": 0,
-      "type": "innovation",
-      "description": "Laboratories for prototyping and experimentation."
     },
     {
       "id": "H110",
       "name": "Academic Skills Centre",
       "building": "H",
-      "floor": 1,
+      "floor": 2,
       "type": "support",
       "description": "Centre providing support with writing, study skills and academic tasks."
     },
@@ -52,7 +20,7 @@
       "id": "H111",
       "name": "Study Guidance",
       "building": "H",
-      "floor": 1,
+      "floor": 2,
       "type": "support",
       "description": "Office providing guidance and support for study planning."
     },
@@ -60,7 +28,7 @@
       "id": "H112",
       "name": "Conversational Support",
       "building": "H",
-      "floor": 1,
+      "floor": 2,
       "type": "support",
       "description": "Support for students practicing Swedish or English conversation."
     },
@@ -68,7 +36,7 @@
       "id": "H113",
       "name": "International Office",
       "building": "H",
-      "floor": 1,
+      "floor": 2,
       "type": "support",
       "description": "Office assisting with international mobility, exchange programs and student support."
     },
