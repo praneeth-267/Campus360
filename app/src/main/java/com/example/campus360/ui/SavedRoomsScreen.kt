@@ -120,12 +120,10 @@ private fun FavoriteDetailCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                Column {
-                    Text(text = "📍 150m", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+               
                 Row {
-                    Button(onClick = { onNavigate(room) }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) {
-                        Text(text = "Navigate", color = MaterialTheme.colorScheme.onPrimary)
+                    Button(onClick = { onNavigate(room) }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary), shape = RoundedCornerShape(12.dp)) {
+                        Text(text = "Navigate", color = MaterialTheme.colorScheme.onTertiary, fontWeight = FontWeight.Bold)
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     IconButton(onClick = { onRemove(room) }) { Icon(Icons.Default.Delete, contentDescription = "Remove") }
