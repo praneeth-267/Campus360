@@ -1,0 +1,121 @@
+{
+  "buildings": [
+    {
+        "building": "A",
+        "nodes": [
+          "A1CSD",
+          "A101",
+          "A_STAIR"
+        ],
+        "edges": [
+          { "from": "A101", "to": "A1CSD" },
+          { "from": "A1CSD", "to": "A_STAIR" },
+            { "from": "A_STAIR", "to": "H1LIB" }
+        ]
+    },
+
+    {
+      "building": "J",
+      "nodes": [
+        "J1BC",
+        "J1620",
+        "J1630",
+        "J1640",
+        "J1650",
+        "J1504",
+        "J2ITTH",
+        "J2AO",
+        "J2EO",
+        "J2DES",
+        "J4ECO",
+        "J4UO",
+        "J2ITS",
+        "J120",
+        "J310",
+        "J311",
+        "J312",
+        "J313",
+        "J314",
+        "J410",
+        "J411",
+        "J412",
+        "J413",
+        "J_STAIR"
+      ],
+      "edges": [
+        { "from": "J1BC", "to": "J1620" },
+        { "from": "J1620", "to": "J1630" },
+        { "from": "J1630", "to": "J1640" },
+        { "from": "J1640", "to": "J1650" },
+        { "from": "J1650", "to": "J1504" },
+        { "from": "J1640", "to": "J_STAIR" },
+        { "from": "J2ITTH", "to": "J2AO" },
+        { "from": "J2AO", "to": "J2EO" },
+        { "from": "J2AO", "to": "J_STAIR" },
+        { "from": "J_STAIR", "to": "H_STAIR" },
+        { "from": "J_STAIR", "to": "J310" },
+        { "from": "J310", "to": "J311" },
+        { "from": "J311", "to": "J312" },
+        { "from": "J312", "to": "J313" },
+        { "from": "J313", "to": "J314" },
+        { "from": "J314", "to": "J_STAIR" },
+        { "from": "J410", "to": "J411" },
+        { "from": "J411", "to": "J412" },
+        { "from": "J412", "to": "J413" },
+        { "from": "J413", "to": "J_STAIR" },
+        { "from": "J_STAIR", "to": "H_STAIR" }
+      ]
+    },
+    {
+      "building": "H",
+      "nodes": [
+        "H320",
+        "H321",
+        "H322",
+        "H326",
+        "H327",
+        "H328",
+        "H329",
+        "H330",
+        "H313",
+        "H3BBTK",
+        "H3SU",
+        "H2BBTK",
+        "H1LIB",
+        "H110",
+        "H111",
+        "H112",
+        "H113",
+        "H230",
+        "H231",
+        "H232",
+        "H233", 
+        "H_STAIR"
+      ],
+      "edges": [
+        { "from": "H320", "to": "H321" },
+        { "from": "H321", "to": "H322" },
+        { "from": "H322", "to": "H326" },
+        { "from": "H326", "to": "H327" },
+        { "from": "H327", "to": "H328" },
+        { "from": "H328", "to": "H329" },
+        { "from": "H329", "to": "H330" },
+        { "from": "H322", "to": "H313" },
+        { "from": "H327", "to": "H3BBTK" },
+        { "from": "H3BBTK", "to": "H3SU" },
+        { "from": "H3SU", "to": "H_STAIR" },
+        { "from": "H_STAIR", "to": "H2BBTK" },
+        { "from": "H2BBTK", "to": "H1LIB" },
+        { "from": "H1LIB", "to": "H110" },
+        { "from": "H110", "to": "H111" },
+        { "from": "H111", "to": "H112" },
+        { "from": "H112", "to": "H113" },
+        { "from": "H2BBTK", "to": "H230" },
+        { "from": "H230", "to": "H231" },
+        { "from": "H231", "to": "H232" },
+        { "from": "H232", "to": "H233" },
+        { "from": "H233", "to": "H_STAIR" }
+      ]
+    }
+  ]
+}
