@@ -22,8 +22,8 @@ fun FilterButton(
     onApply: () -> Unit,
     onClearAll: () -> Unit
 ) {
-    val categories = listOf("All", "classroom", "lab", "library", "cafeteria", "office", "study-room", "innovation")
-    val buildings = listOf("All", "A", "B", "C", "G", "H", "J")
+    val categories = listOf("All", "classroom", "lab", "library", "cafeteria", "office", "study-room", )
+    val buildings = listOf("All", "A", "H", "J")
 
     Surface(
         modifier = Modifier
