@@ -14,7 +14,6 @@ the campus.
  * Filter locations based on their type.
  * Explore more Places.
  * Save frequently vistied locations.
- * Access maps in poor network conditions.
 
 
 ## Architecture Overview
@@ -88,19 +87,19 @@ Use
 [ ] for not implemented
 [x] for implemented.
 
-[ ] US1
+[x] US1
 
-[ ] US2
+[x] US2
 
 [ ] US3
 
-[ ] US4
+[x] US4
 
-[ ] US5
+[x] US5
 
-[ ] US6
+[x] US6
 
-[ ] US7
+[x] US7
 
 [ ] US8
 
