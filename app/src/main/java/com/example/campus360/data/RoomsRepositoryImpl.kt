@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.campus360.domain.model.Room
 import com.example.campus360.domain.model.CampusService
 import com.example.campus360.domain.repository.RoomsRepository
+import com.example.campus360.domain.usecase.*
 import org.json.JSONObject
 import java.nio.charset.Charset
 
@@ -119,5 +120,48 @@ class RoomsRepositoryImpl(private val context: Context) : RoomsRepository {
             e.printStackTrace()
         }
         return results
+    }
+
+    fun getNavigationGraph(): NavigationGraph? {
+        return try {
+            val input = context.assets.open("indoor_navigation.json")
+            val buffer = ByteArray(input.available())
+            input.read(buffer)
+            input.close()
+
+            val json = JSONObject(String(buffer, Charset.forName("UTF-8")))
+            val buildingsArray = json.getJSONArray("buildings")
+            
+            val buildings = mutableListOf<Building>()
+            for (i in 0 until buildingsArray.length()) {
+                val buildingObj = buildingsArray.getJSONObject(i)
+                val buildingName = buildingObj.optString("building", "")
+                
+                val nodesArray = buildingObj.getJSONArray("nodes")
+                val nodes = mutableListOf<String>()
+                for (j in 0 until nodesArray.length()) {
+                    nodes.add(nodesArray.getString(j))
+                }
+                
+                val edgesArray = buildingObj.getJSONArray("edges")
+                val edges = mutableListOf<Edge>()
+                for (j in 0 until edgesArray.length()) {
+                    val edgeObj = edgesArray.getJSONObject(j)
+                    edges.add(
+                        Edge(
+                            from = edgeObj.getString("from"),
+                            to = edgeObj.getString("to")
+                        )
+                    )
+                }
+                
+                buildings.add(Building(buildingName, nodes, edges))
+            }
+            
+            NavigationGraph(buildings)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
     }
 }

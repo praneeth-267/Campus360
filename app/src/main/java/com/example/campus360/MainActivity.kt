@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
 
     private enum class Tab {
-        HOME, SEARCH, FAVORITES, RECENTS, DETAILS, MAP, EXPLORE, SERVICES
+        HOME, SEARCH, FAVORITES, RECENTS, DETAILS, MAP, EXPLORE, SERVICES, DIRECTIONS
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,10 +60,12 @@ class MainActivity : ComponentActivity() {
                 val recents = remember { mutableStateListOf<Room>() }
 
                 var selectedRoom by remember { mutableStateOf<Room?>(null) }
+                var navigationFrom by remember { mutableStateOf("") }
+                var navigationTo by remember { mutableStateOf("") }
 
                 Scaffold(
                     bottomBar = {
-                        if (currentTab != Tab.DETAILS && currentTab != Tab.MAP && currentTab != Tab.EXPLORE && currentTab != Tab.SERVICES) {
+                        if (currentTab != Tab.DETAILS && currentTab != Tab.MAP && currentTab != Tab.EXPLORE && currentTab != Tab.SERVICES && currentTab != Tab.DIRECTIONS) {
                             val colors = MaterialTheme.colorScheme
                             NavigationBar(
                                 containerColor = colors.surface
@@ -229,7 +231,13 @@ class MainActivity : ComponentActivity() {
                                     if (favorites.contains(it.id)) favorites.remove(it.id)
                                     else favorites.add(it.id)
                                 },
-                                onBack = { currentTab = Tab.HOME }
+                                onBack = { currentTab = Tab.HOME },
+                                onNavigate = { from, to ->
+                                    navigationFrom = from
+                                    navigationTo = to
+                                    previousTab = Tab.SEARCH
+                                    currentTab = Tab.DIRECTIONS
+                                }
                             )
 
                             Tab.FAVORITES -> SavedRoomsScreen(
@@ -323,6 +331,37 @@ class MainActivity : ComponentActivity() {
                                 services = services,
                                 onBack = { currentTab = Tab.HOME }
                             )
+
+                            Tab.DIRECTIONS -> {
+                                val repo = com.example.campus360.data.repository.RoomsRepositoryImpl(this@MainActivity)
+                                val graph = repo.getNavigationGraph()
+                                val findPathUseCase = com.example.campus360.domain.usecase.FindPathUseCase()
+
+                                val fromRoom = rooms.find { it.name.equals(navigationFrom, true) || it.id.equals(navigationFrom, true) }
+                                val toRoom = rooms.find { it.name.equals(navigationTo, true) || it.id.equals(navigationTo, true) }
+
+                                if (fromRoom != null && toRoom != null && graph != null) {
+                                    val path = findPathUseCase.findPath(graph, fromRoom.id, toRoom.id)
+                                    val roomNames = rooms.associate { it.id to it.name }
+
+                                    if (path != null) {
+                                        val steps = findPathUseCase.generateDirections(path, roomNames)
+                                        val estimatedTime = findPathUseCase.calculateEstimatedTime(path.size)
+
+                                        NavigationScreen(
+                                            fromLocation = navigationFrom,
+                                            toLocation = navigationTo,
+                                            steps = steps,
+                                            estimatedTimeSec = estimatedTime,
+                                            onBack = { currentTab = previousTab }
+                                        )
+                                    } else {
+                                        currentTab = previousTab
+                                    }
+                                } else {
+                                    currentTab = previousTab
+                                }
+                            }
                         }
                     }
                 }
