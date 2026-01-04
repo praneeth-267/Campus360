@@ -18,6 +18,7 @@ the campus.
 
 ## Architecture Overview
 
+![App Workflow](images/architecture-diagram.png)
 
 #### User persona
 
@@ -54,11 +55,8 @@ turns and long routes.
 
 ## App’s Context & Data
 
-### Context Diagram:
 
-![App Workflow](images/Context_Image.png)
-
-### What hardware is being targeted?
+### 1. What hardware is being targeted?
 
 Platform: Android
 
@@ -69,14 +67,14 @@ Screen Size: 5.0 to 7.0
 Network: Wifi/Cellular. It store the recent data to access in poor network
 conditions
 
-### What kind of data is collected by your app?
+### 2. What kind of data is collected by your app?
 We are not collecting any data from the user. The only runtime data is
 used is GPS(for finding the route)
-### What is the source of that data?
+### 3. What is the source of that data?
 User Input: Searches for the room
 
 Local Database: building name, floor, Coordinates, etc,..
-### What will be the lifecycle of the data?
+### 4. What will be the lifecycle of the data?
 Data stored locally on the phone
 
 ### Development Status
